@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101e32">
+  <meta name="description" content="فرصتك أون لاين — بوابة اشتراكات خدمات التعدين السحابي ومتابعة الإنتاج الفعلي.">
+  <title>فرصتك أون لاين</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="boot" class="boot"><div class="brand-mark">ف</div><strong>فرصتك أون لاين</strong><span>جارٍ تجهيز المنصة...</span></div>
+
+  <section id="authView" class="auth-view hidden">
+    <div class="auth-side">
+      <div class="brand-lockup"><div class="brand-mark">ف</div><div><b>فرصتك أون لاين</b><small>FORSATAK ONLINE</small></div></div>
+      <div class="auth-hero"><span class="eyebrow">منصة خدمات التعدين السحابي</span><h1>تابع اشتراكك<br>وإنتاجك من مكان واحد.</h1><p>حساب موحد، عقود واضحة، بيانات إنتاج موثقة، وسجل للعمليات.</p><div class="hero-pills"><span>اشتراكات شهرية</span><span>متابعة الإنتاج</span><span>سجل شفاف</span></div></div>
+      <small class="auth-foot">منصة مستقلة. لا توجد عوائد مضمونة؛ يتم عرض الإنتاج المسجل من مصدر التعدين فقط.</small>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">تسجيل الدخول</button><button class="auth-tab" data-auth-tab="signup">إنشاء حساب</button></div>
+      <form id="loginForm" class="auth-form">
+        <div><span class="eyebrow">مرحبًا بعودتك</span><h2>تسجيل الدخول</h2><p class="muted">ادخل بيانات حسابك للمتابعة.</p></div>
+        <label>البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="8 أحرف على الأقل"></label>
+        <button class="btn primary full" type="submit">دخول إلى حسابي</button>
+        <p class="form-note" id="loginNote"></p>
+      </form>
+      <form id="signupForm" class="auth-form hidden">
+        <div><span class="eyebrow">ابدأ حسابك</span><h2>إنشاء حساب جديد</h2><p class="muted">استخدم بريدًا إلكترونيًا يمكنك الوصول إليه.</p></div>
+        <label>الاسم الكامل<input id="signupName" autocomplete="name" required maxlength="80" placeholder="اسمك"></label>
+        <label>البريد الإلكتروني<input id="signupEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>كلمة المرور<input id="signupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8 أحرف على الأقل"></label>
+        <label>كود الدعوة <span class="optional">اختياري</span><input id="signupReferral" maxlength="16" placeholder="كود الدعوة"></label>
+        <button class="btn primary full" type="submit">إنشاء الحساب</button>
+        <p class="form-note" id="signupNote"></p>
+      </form>
+      <div class="auth-disclaimer">بإنشاء الحساب، أنت توافق على شروط الخدمة وسياسة الخصوصية. لا تودع أموالًا قبل ظهور وسيلة دفع معتمدة وتعليماتها داخل المنصة.</div>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-lockup"><div class="brand-mark">ف</div><div><b>فرصتك أون لاين</b><small>FORSATAK ONLINE</small></div></div>
+      <div class="side-user"><div class="avatar" id="sideAvatar">ف</div><div><b id="sideName">حسابي</b><small id="sideEmail">—</small></div></div>
+      <nav class="nav-list" aria-label="القائمة الرئيسية">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span>الرئيسية</button>
+        <button class="nav-link" data-page="packages"><span>▤</span>الباقات</button>
+        <button class="nav-link" data-page="contracts"><span>▣</span>اشتراكاتي</button>
+        <button class="nav-link" data-page="production"><span>⌁</span>بيانات الإنتاج</button>
+        <button class="nav-link" data-page="payouts"><span>⇧</span>طلب صرف</button>
+        <button class="nav-link" data-page="transactions"><span>≡</span>سجل العمليات</button>
+        <button class="nav-link" data-page="referrals"><span>♧</span>الدعوات</button>
+        <button class="nav-link" data-page="profile"><span>◎</span>حسابي</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="secure-note"><span class="secure-dot"></span><span>اتصال آمن بحسابك</span></div><button id="logoutBtn" class="logout-btn">↪ تسجيل الخروج</button><small>الإصدار 1.0 · نسخة تأسيسية</small></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><button id="menuBtn" class="icon-btn mobile-only" aria-label="فتح القائمة">☰</button><div><span class="top-eyebrow">FORSATAK ONLINE</span><h1 id="pageTitle">الرئيسية</h1></div><div class="topbar-right"><span class="live-chip"><i></i> الحساب متصل</span><div class="avatar small-avatar" id="topAvatar">ف</div></div></header>
+      <div class="content-area">
+        <div id="setupBanner" class="notice hidden"><b>إعداد مطلوب:</b> أضف بيانات Supabase في ملف <code>config.js</code> ثم نفّذ <code>schema.sql</code> في SQL Editor.</div>
+        <div id="demoBanner" class="notice warning hidden"><b>وضع الإعداد:</b> الواجهة متاحة، لكن بعض الوظائف ستظل معطلة حتى ربط قاعدة البيانات ومصدر التعدين وبوابة الدفع.</div>
+
+        <section id="page-dashboard" class="page active">
+          <div class="welcome-row"><div><span class="eyebrow">لوحة حسابك</span><h2>أهلًا <span id="welcomeName">بك</span> 👋</h2><p>تابع اشتراكاتك وبيانات الإنتاج والعمليات الأخيرة.</p></div><button class="btn primary" data-goto="packages">استعراض الباقات <span>←</span></button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon green">▣</div><div><small>الاشتراكات النشطة</small><strong id="statContracts">—</strong><em>عقود سارية</em></div></article>
+            <article class="stat-card"><div class="stat-icon blue">⌁</div><div><small>سجلات الإنتاج</small><strong id="statProduction">—</strong><em>من مصدر التعدين</em></div></article>
+            <article class="stat-card"><div class="stat-icon amber">ج</div><div><small>المتاح للصرف</small><strong id="statAvailable">—</strong><em>بعد التسوية الفعلية</em></div></article>
+            <article class="stat-card"><div class="stat-icon purple">◷</div><div><small>طلبات قيد المراجعة</small><strong id="statPending">—</strong><em>طلباتك الحالية</em></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-heading"><div><span class="eyebrow">النشاط</span><h3>آخر العمليات</h3></div><button class="text-btn" data-goto="transactions">عرض الكل ←</button></div><div id="recentActivity" class="empty-state"><div class="empty-icon">≡</div><b>لا توجد عمليات بعد</b><p>ستظهر هنا طلبات الاشتراك والصرف وسجلات الإنتاج.</p></div></article>
+            <article class="panel side-panel"><div class="panel-heading"><div><span class="eyebrow">معلومات الحساب</span><h3>حالة حسابك</h3></div><span class="status-pill success">نشط</span></div><div class="account-line"><span>البريد الإلكتروني</span><b id="accountEmail">—</b></div><div class="account-line"><span>معرف الحساب</span><b class="mono" id="accountId">—</b></div><div class="account-line"><span>تاريخ التسجيل</span><b id="accountCreated">—</b></div><div class="mini-help"><b>تذكير أمني</b><p>لا تشارك كلمة المرور أو أكواد التحقق مع أي شخص، بما في ذلك الدعم.</p></div></article>
+          </div>
+          <article class="panel info-panel"><div class="info-mark">i</div><div><b>كيف تُعرض بيانات الإنتاج؟</b><p>تعرض المنصة الكميات المسجلة من مزود التعدين أو مجمع التعدين المرتبط بالعقد. أي مبلغ قابل للصرف يجب أن يكون ناتجًا عن إنتاج تمت تسويته وتوثيقه، وليس تقديرًا يوميًا ثابتًا.</p></div></article>
+        </section>
+
+        <section id="page-packages" class="page">
+          <div class="page-intro"><div><span class="eyebrow">الاشتراكات الشهرية</span><h2>باقات خدمات التعدين</h2><p>اختر سعة تعدين موصوفة بمواصفات مزود الخدمة ومدة الاشتراك.</p></div></div>
+          <div id="packagesGrid" class="packages-grid"><div class="loading-card">جارٍ تحميل الباقات...</div></div>
+          <div class="notice warning compact"><b>تنبيه:</b> الباقة تعاقد على سعة خدمة محددة، وليست وعدًا بعائد أو ربح يومي. قد تتغير نتائج التعدين وفق ظروف التشغيل والشبكة والرسوم.</div>
+        </section>
+
+        <section id="page-contracts" class="page">
+          <div class="page-intro"><div><span class="eyebrow">إدارة عقودك</span><h2>اشتراكاتي</h2><p>العقود التي تم اعتمادها وتفعيلها بعد مراجعة الطلب.</p></div><button class="btn outline" data-goto="packages">شراء اشتراك</button></div>
+          <article class="panel table-panel" style="margin-bottom:15px"><div class="panel-heading" style="padding:16px 16px 0"><h3>طلبات الاشتراك</h3></div><div class="table-scroll"><table><thead><tr><th>رقم الطلب</th><th>الباقة</th><th>القيمة</th><th>تاريخ الطلب</th><th>الحالة</th></tr></thead><tbody id="ordersBody"><tr><td colspan="5" class="table-empty">لا توجد طلبات.</td></tr></tbody></table></div></article><div class="panel table-panel"><div class="panel-heading" style="padding:16px 16px 0"><h3>عقود التعدين المفعلة</h3></div><div class="table-scroll"><table><thead><tr><th>العقد</th><th>الباقة</th><th>السعة</th><th>بداية العقد</th><th>النهاية</th><th>الحالة</th></tr></thead><tbody id="contractsBody"><tr><td colspan="6" class="table-empty">سجّل الدخول لعرض اشتراكاتك.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section id="page-production" class="page">
+          <div class="page-intro"><div><span class="eyebrow">بيانات موثقة</span><h2>الإنتاج الفعلي</h2><p>سجل الكميات التي استلمها النظام من مصدر التعدين المرتبط بعقودك.</p></div></div>
+          <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>التاريخ</th><th>العقد</th><th>المجمع</th><th>الأصل</th><th>الكمية</th><th>مرجع المصدر</th></tr></thead><tbody id="productionBody"><tr><td colspan="6" class="table-empty">لا توجد بيانات إنتاج مسجلة.</td></tr></tbody></table></div></div>
+          <div class="notice compact"><b>شفافية البيانات:</b> بيانات الإنتاج للقراءة فقط من حساب العميل. لا يمكن تعديلها يدويًا من المتصفح.</div>
+        </section>
+
+        <section id="page-payouts" class="page">
+          <div class="page-intro"><div><span class="eyebrow">المستحقات المسوّاة</span><h2>طلب صرف</h2><p>يمكن طلب صرف المبالغ التي تمت تسويتها وإضافتها إلى حسابك.</p></div></div>
+          <div class="two-panel-grid">
+            <article class="panel form-panel"><h3>إنشاء طلب صرف</h3><div class="available-box"><small>الرصيد المتاح بعد التسوية</small><strong id="payoutAvailable">—</strong></div><form id="payoutForm" class="form-grid"><label>المبلغ بالجنيه المصري<input id="payoutAmount" type="number" min="1" step="0.01" required placeholder="مثال: 250"></label><label>وسيلة الاستلام<select id="payoutMethod" required><option value="vodafone_cash">Vodafone Cash</option><option value="instapay">InstaPay</option><option value="bank_transfer">تحويل بنكي</option></select></label><label>رقم المحفظة أو بيانات الاستلام<input id="payoutDestination" required maxlength="120" placeholder="أدخل بيانات الاستلام"></label><button class="btn primary full" type="submit">إرسال طلب الصرف</button><p class="form-hint">لن يُقبل طلب يتجاوز المستحقات الفعلية المتاحة. لا ترسل بيانات بطاقتك أو كلمة مرور المحفظة.</p></form></article>
+            <article class="panel"><div class="panel-heading"><h3>طلبات الصرف السابقة</h3></div><div id="payoutHistory" class="list-empty">لا توجد طلبات صرف.</div></article>
+          </div>
+        </section>
+
+        <section id="page-transactions" class="page">
+          <div class="page-intro"><div><span class="eyebrow">سجل الحساب</span><h2>سجل العمليات</h2><p>عرض الحركات المسجلة على حسابك.</p></div><button id="exportCsv" class="btn outline">تصدير CSV</button></div>
+          <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>التاريخ</th><th>نوع الحركة</th><th>القيمة</th><th>الوصف</th><th>المرجع</th></tr></thead><tbody id="ledgerBody"><tr><td colspan="5" class="table-empty">لا توجد حركات.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section id="page-referrals" class="page">
+          <div class="page-intro"><div><span class="eyebrow">دعوة مباشرة</span><h2>دعواتك</h2><p>شارك رابطك لتعريف الآخرين بالخدمة. أي برنامج عمولات يجب أن يرتبط بعملية بيع حقيقية وشروط معلنة.</p></div></div>
+          <div class="referral-grid"><article class="panel referral-main"><div class="ref-icon">♧</div><h3>رابط الدعوة الخاص بك</h3><p class="muted">يمكنك نسخ الرابط ومشاركته. لا توجد عمولة على مجرد الإيداع أو تسجيل عضو.</p><div class="copy-box"><code id="referralLink">سيظهر بعد ربط الحساب</code><button id="copyReferral" class="btn primary">نسخ</button></div></article><article class="panel referral-stat"><small>إجمالي الدعوات المباشرة</small><strong id="referralCount">—</strong><span>حسابات مرتبطة بكودك</span></article></div>
+          <div class="notice compact">هذا الإصدار يسجل الإحالات المباشرة فقط. لا يدعم مستويات متعددة أو مكافآت مرتبطة بإيداعات الأعضاء.</div>
+        </section>
+
+        <section id="page-profile" class="page">
+          <div class="page-intro"><div><span class="eyebrow">إعداداتك</span><h2>الملف الشخصي</h2><p>تحديث الاسم ومراجعة بيانات الحساب.</p></div></div>
+          <div class="panel profile-panel"><div class="profile-head"><div class="avatar profile-avatar" id="profileAvatar">ف</div><div><h3 id="profileName">—</h3><p id="profileEmail" class="muted">—</p></div></div><form id="profileForm" class="form-grid"><label>الاسم الظاهر<input id="profileNameInput" maxlength="80" required></label><label>كود الدعوة الخاص بك<input id="profileReferralCode" readonly></label><button class="btn primary" type="submit">حفظ التعديلات</button></form></div>
+        </section>
+      </div>
+      <footer class="footer"><span>© <span id="yearNow"></span> فرصتك أون لاين</span><span>بيانات الحساب محمية بسياسات الوصول</span></footer>
+    </main>
+  </div>
+
+  <div id="modalRoot" class="modal-root hidden"><div class="modal-backdrop" data-close-modal></div><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close-modal aria-label="إغلاق">×</button><span class="eyebrow">فرصتك أون لاين</span><h3 id="modalTitle">تأكيد الطلب</h3><p id="modalText"></p><form id="orderForm" class="form-grid"><input id="orderPackageId" type="hidden"><label>مرجع الدفع بعد إتمامه عبر الوسيلة المعتمدة<input id="orderPaymentRef" maxlength="120" required placeholder="رقم مرجع العملية"></label><p class="form-hint">أدخل مرجع العملية بعد الدفع عبر الوسيلة التي تعتمدها الإدارة. هذا الإصدار لا يحتوي على بوابة دفع مدمجة؛ لا تدفع قبل توفر تعليمات دفع رسمية. تتم المراجعة يدويًا بعد التحقق لدى المزود.</p><button class="btn primary full" type="submit">إرسال طلب الاشتراك</button></form></div></div>
+  <div id="mobileMask" class="mobile-mask"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
